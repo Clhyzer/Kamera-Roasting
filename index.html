@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roast AR Camera</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.camera-box{
+    position:relative;
+    width:420px;
+    max-width:95%;
+}
+
+video{
+    width:100%;
+    border-radius:20px;
+    border:3px solid #ff4444;
+}
+
+.overlay{
+    position:absolute;
+    top:15%;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,0.65);
+    color:#00ff99;
+    padding:12px 18px;
+    border-radius:14px;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+    box-shadow:0 0 15px #00ff99;
+    animation:float 2s infinite ease-in-out;
+}
+
+.bottom{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:12px;
+    background:#ff4444;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+@keyframes float{
+0%{transform:translateX(-50%) translateY(0);}
+50%{transform:translateX(-50%) translateY(-8px);}
+100%{transform:translateX(-50%) translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="camera-box">
+    <video id="video" autoplay playsinline></video>
+
+    <div class="overlay" id="roastText">
+        Scan Target...
+    </div>
+
+    <div class="bottom">
+        <button onclick="scan()">SCAN</button>
+    </div>
+</div>
+
+<script>
+const video = document.getElementById("video");
+const roastText = document.getElementById("roastText");
+
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream=>{
+    video.srcObject = stream;
+})
+.catch(()=>{
+    alert("Kamera gagal dibuka");
+});
+
+const roastList = [
+"Begadang 93%",
+"Gundut Rebahan Doang",
+"Dompet Tipis Aura",
+"Korban Tanggal Tua",
+"Rebahan Dari pagi Sampai Malam",
+"Gundut Terdeteksi",
+"Mahasiswa Semester Akhir",
+"Anak Nongkrong Aktif",
+"Cicilan Terdeteksi",
+"Main HP 14 Jam/Hari"
+];
+
+function scan(){
+    roastText.innerHTML = "🔍 Scanning...";
+    
+    setTimeout(()=>{
+        roastText.innerHTML =
+        roastList[Math.floor(Math.random()*roastList.length)];
+    },1500);
+}
+</script>
+
+</body>
+</html>
